@@ -53,43 +53,23 @@ Public registration supports student and instructor accounts; admin accounts mus
 
 The app uses `/api`-prefixed endpoints. For compatibility with the assignment's unprefixed examples, the API also exposes aliases such as `/courses`, `/register`, and `/login`.
 
-| Method | Path | Access | Purpose |
-|---|---|---|---|
-| GET | `/health` | Public | API health check |
-| POST | `/auth/register` | Public | Create student or instructor account |
-| POST | `/auth/login` | Public | Return JWT and user profile |
-| GET | `/auth/me` | Signed in | Verify current account |
-| GET | `/courses` | Public | List/search/filter courses |
-| GET | `/courses/:id` | Public | Read one course |
-| POST | `/courses` | Instructor, admin | Create a course |
-| PUT | `/courses/:id` | Course instructor, admin | Update a course |
-| DELETE | `/courses/:id` | Course instructor, admin | Delete a course |
-| POST | `/courses/:id/lessons` | Course instructor, admin | Add lesson metadata/link |
-| POST | `/enroll` | Student | Enroll using `{ "courseId": "..." }` |
-| GET | `/my-courses` | Student | List enrollments and progress |
-| PATCH | `/enrollments/:id/progress` | Enrolled student | Set progress from 0 to 100 |
-| GET | `/admin/users` | Admin | List users |
-| PATCH | `/admin/users/:id/role` | Admin | Update a member's role |
-| GET | `/admin/analytics` | Admin | Read user/course/enrollment totals |
+| Method | Path                        | Access                   | Purpose                              |
+| ------ | --------------------------- | ------------------------ | ------------------------------------ |
+| GET    | `/health`                   | Public                   | API health check                     |
+| POST   | `/auth/register`            | Public                   | Create student or instructor account |
+| POST   | `/auth/login`               | Public                   | Return JWT and user profile          |
+| GET    | `/auth/me`                  | Signed in                | Verify current account               |
+| GET    | `/courses`                  | Public                   | List/search/filter courses           |
+| GET    | `/courses/:id`              | Public                   | Read one course                      |
+| POST   | `/courses`                  | Instructor, admin        | Create a course                      |
+| PUT    | `/courses/:id`              | Course instructor, admin | Update a course                      |
+| DELETE | `/courses/:id`              | Course instructor, admin | Delete a course                      |
+| POST   | `/courses/:id/lessons`      | Course instructor, admin | Add lesson metadata/link             |
+| POST   | `/enroll`                   | Student                  | Enroll using `{ "courseId": "..." }` |
+| GET    | `/my-courses`               | Student                  | List enrollments and progress        |
+| PATCH  | `/enrollments/:id/progress` | Enrolled student         | Set progress from 0 to 100           |
+| GET    | `/admin/users`              | Admin                    | List users                           |
+| PATCH  | `/admin/users/:id/role`     | Admin                    | Update a member's role               |
+| GET    | `/admin/analytics`          | Admin                    | Read user/course/enrollment totals   |
 
 For protected API requests send `Authorization: Bearer <token>`. Passwords are hashed with bcrypt; the JWT secret is read from the backend environment.
-
-## Build and deployment
-
-Run `npm run build` at the repository root to create the production frontend in `frontend/dist`. Deploy the frontend and backend as separate services, configure the frontend build variable `VITE_API_URL` to the deployed API base URL (including `/api`), and set `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, and `PORT` in the backend environment. Set `CLIENT_URL` to the exact deployed frontend origin. Run `npm run start -w backend` to start the API.
-
-Before deploying, use a unique strong JWT secret, restrict MongoDB network access, use HTTPS, and never commit `.env` files. This project stores JWTs in browser local storage for this course demonstration; a production system should consider secure, httpOnly cookie-based sessions and additional operational protections.
-
-## Evidence for project submission
-
-Capture genuine screenshots after starting the application and connecting it to a populated MongoDB database:
-
-- Project tree in the editor
-- Home, course listing, course detail, login, and register pages in the browser
-- Student dashboard after enrollment, instructor course/lesson management, and admin dashboard
-- The redirect/denied behaviour for a protected dashboard while signed out or signed in with the wrong role
-- Backend startup terminal and successful `GET /api/health`
-- API requests/responses for registration, login, course CRUD, and enrollment in Postman or an equivalent API client
-- The successful `npm run build` output and the deployed URL, if deployment is completed
-
-Use your own test accounts and screenshots; do not include passwords, JWTs, or database credentials in the report. The repository does not include fabricated evidence or a live deployment.
